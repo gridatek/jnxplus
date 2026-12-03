@@ -23,7 +23,7 @@
     "tslib": "^2.9.1"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.4",
+    "@commitlint/cli": "^21.3.0",
     "@commitlint/config-angular": "^21.3.0",
     "@eslint/js": "^10.0.0",
     "@nx/eslint": "23.3.0",
