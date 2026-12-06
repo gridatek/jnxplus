@@ -19,10 +19,6 @@
     "publish": {
       "command": "node tools/scripts/publish.mjs create-nx-maven-workspace {args.ver} {args.tag}",
       "dependsOn": ["build"]
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"]
     }
   }
 }

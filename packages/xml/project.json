@@ -32,10 +32,6 @@
     "publish": {
       "command": "node tools/scripts/publish.mjs xml {args.ver} {args.tag}",
       "dependsOn": ["build"]
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"]
     }
   }
 }

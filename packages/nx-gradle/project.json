@@ -154,10 +154,6 @@
       "command": "node tools/scripts/publish.mjs nx-gradle {args.ver} {args.tag}",
       "dependsOn": ["build"]
     },
-    "lint": {
-      "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"]
-    },
     "test": {
       "outputs": [
         "{workspaceRoot}/coverage/nx-gradle",

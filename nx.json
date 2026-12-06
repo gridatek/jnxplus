@@ -16,17 +16,6 @@
       "dependsOn": ["^build"],
       "inputs": ["production", "^production"]
     },
-    "@nx/eslint:lint": {
-      "cache": true,
-      "inputs": [
-        "default",
-        "^default",
-        "{workspaceRoot}/.eslintrc.json",
-        "{workspaceRoot}/.eslintignore",
-        "{workspaceRoot}/eslint.config.js",
-        "{workspaceRoot}/tools/eslint-rules/**/*"
-      ]
-    },
     "test": [
       {
         "filter": {
@@ -41,6 +30,24 @@
         "options": {
           "passWithNoTests": true
         }
+      }
+    ],
+    "lint": [
+      {
+        "filter": {
+          "plugin": "@nx/eslint/plugin"
+        },
+        "inputs": [
+          "default",
+          "^default",
+          "{workspaceRoot}/.eslintrc.json",
+          "{workspaceRoot}/.eslintignore",
+          "{workspaceRoot}/eslint.config.js",
+          "{workspaceRoot}/tools/eslint-rules/**/*",
+          {
+            "externalDependencies": ["eslint"]
+          }
+        ]
       }
     ]
   },
@@ -125,6 +132,27 @@
         "targetName": "smoke-next"
       },
       "include": ["testing-projects/jnxplus-smoke-next/**/*"]
+    },
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "cwd": "workspaceRoot",
+        "targetName": "lint"
+      },
+      "include": [
+        "packages/common/**/*",
+        "packages/create-nx-gradle-workspace/**/*",
+        "packages/create-nx-maven-workspace/**/*",
+        "packages/internal/executors/**/*",
+        "packages/internal/testing/**/*",
+        "packages/nx-gradle/**/*",
+        "packages/nx-maven/**/*",
+        "packages/xml/**/*",
+        "testing-projects/jnxplus-e2e/**/*",
+        "testing-projects/jnxplus-smoke/**/*",
+        "testing-projects/jnxplus-smoke-affected/**/*",
+        "testing-projects/jnxplus-smoke-next/**/*"
+      ]
     }
   ]
 }
