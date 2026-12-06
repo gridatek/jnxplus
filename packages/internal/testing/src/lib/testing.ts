@@ -1,5 +1,5 @@
 import { CustomCli } from '@jnxplus/common';
-import { getPackageManagerCommand } from '@nx/devkit';
+import { getPackageManagerCommand, workspaceRoot } from '@nx/devkit';
 import { exists, tmpProjPath } from '@nx/plugin/testing';
 import axios from 'axios';
 import * as chalk from 'chalk';
@@ -18,7 +18,7 @@ import kill = require('kill-port');
 export function createTestWorkspace() {
   const workspaceName = 'proj';
   const workspaceDirectory = path.join(
-    process.cwd(),
+    workspaceRoot,
     'tmp',
     'nx-e2e',
     workspaceName,
@@ -55,7 +55,7 @@ export function createTestWorkspaceWithCustomCli(
   extraArgs = '',
 ) {
   const workspaceName = 'test-workspace';
-  const workspaceDirectory = path.join(process.cwd(), 'tmp', workspaceName);
+  const workspaceDirectory = path.join(workspaceRoot, 'tmp', workspaceName);
 
   // Ensure workspaceDirectory is empty
   fs.rmSync(workspaceDirectory, {
