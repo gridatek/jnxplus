@@ -16,19 +16,6 @@
       "dependsOn": ["^build"],
       "inputs": ["production", "^production"]
     },
-    "@nx/jest:jest": {
-      "cache": true,
-      "inputs": ["default", "^production", "{workspaceRoot}/jest.preset.js"],
-      "options": {
-        "passWithNoTests": true
-      },
-      "configurations": {
-        "ci": {
-          "ci": true,
-          "codeCoverage": true
-        }
-      }
-    },
     "@nx/eslint:lint": {
       "cache": true,
       "inputs": [
@@ -39,7 +26,23 @@
         "{workspaceRoot}/eslint.config.js",
         "{workspaceRoot}/tools/eslint-rules/**/*"
       ]
-    }
+    },
+    "test": [
+      {
+        "filter": {
+          "plugin": "@nx/jest/plugin"
+        },
+        "configurations": {
+          "ci": {
+            "ci": true,
+            "coverage": true
+          }
+        },
+        "options": {
+          "passWithNoTests": true
+        }
+      }
+    ]
   },
   "namedInputs": {
     "default": ["{projectRoot}/**/*", "sharedGlobals"],
@@ -77,5 +80,51 @@
   "neverConnectToCloud": true,
   "affected": {
     "legacy": true
-  }
+  },
+  "plugins": [
+    {
+      "plugin": "@nx/jest/plugin",
+      "options": {
+        "targetName": "test"
+      },
+      "include": [
+        "packages/common/**/*",
+        "packages/create-nx-gradle-workspace/**/*",
+        "packages/create-nx-maven-workspace/**/*",
+        "packages/internal/executors/**/*",
+        "packages/internal/testing/**/*",
+        "packages/nx-gradle/**/*",
+        "packages/nx-maven/**/*",
+        "packages/xml/**/*"
+      ]
+    },
+    {
+      "plugin": "@nx/jest/plugin",
+      "options": {
+        "targetName": "e2e"
+      },
+      "include": ["testing-projects/jnxplus-e2e/**/*"]
+    },
+    {
+      "plugin": "@nx/jest/plugin",
+      "options": {
+        "targetName": "smoke"
+      },
+      "include": ["testing-projects/jnxplus-smoke/**/*"]
+    },
+    {
+      "plugin": "@nx/jest/plugin",
+      "options": {
+        "targetName": "smoke-affected"
+      },
+      "include": ["testing-projects/jnxplus-smoke-affected/**/*"]
+    },
+    {
+      "plugin": "@nx/jest/plugin",
+      "options": {
+        "targetName": "smoke-next"
+      },
+      "include": ["testing-projects/jnxplus-smoke-next/**/*"]
+    }
+  ]
 }

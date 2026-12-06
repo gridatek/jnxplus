@@ -162,11 +162,10 @@
       "outputs": ["{options.outputFile}"]
     },
     "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/nx-maven"],
-      "options": {
-        "jestConfig": "packages/nx-maven/jest.config.ts"
-      }
+      "outputs": [
+        "{workspaceRoot}/coverage/nx-maven",
+        "{workspaceRoot}/coverage/packages/nx-maven"
+      ]
     }
   }
 }
