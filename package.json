@@ -50,7 +50,7 @@
     "chalk": "4.1.0",
     "enquirer": "^2.4.1",
     "eslint": "10.16.0",
-    "eslint-config-prettier": "10.1.8",
+    "eslint-config-prettier": "10.1.9",
     "husky": "^9.1.7",
     "jest": "30.5.2",
     "jest-environment-jsdom": "30.5.2",
