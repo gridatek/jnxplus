@@ -19,7 +19,7 @@
   "dependencies": {
     "@nx/devkit": "24.1.1",
     "@swc/helpers": "0.5.24",
-    "create-nx-workspace": "24.1.1",
+    "create-nx-workspace": "24.2.1",
     "tslib": "^2.9.1"
   },
   "devDependencies": {
